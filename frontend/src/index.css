@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-parchment text-ink font-body antialiased;
+}
+
+::selection {
+  @apply bg-amber/20;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-parchment;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.eyebrow {
+  @apply font-mono text-xs tracking-widest2 uppercase text-teal;
+}
+
+.hairline {
+  @apply border-ink/10;
+}
+
+.dp-editorial {
+  --rdp-accent-color: #C1622D;
+  --rdp-background-color: #E4D8C8;
+  --rdp-accent-background-color: #E4D8C8;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+.dp-editorial .rdp-day_selected,
+.dp-editorial .rdp-day_selected:hover {
+  background-color: #C1622D;
+  color: #F1ECE1;
+}
+
+.dp-editorial .rdp-day_range_middle {
+  background-color: rgba(193, 98, 45, 0.15);
+  color: #22201C;
+}
+
+.dp-editorial .rdp-caption_label {
+  font-family: 'Fraunces', serif;
+}
